@@ -1,0 +1,77 @@
+/* ============================================================
+   SHARED THEME VARIABLES
+   Themes: dark-nucor (default), light-nucor, midnight
+   ============================================================ */
+
+/* ── Dark Nucor (default) ── */
+:root,
+[data-theme="dark-nucor"] {
+  --bg-primary:      #0f1a17;
+  --bg-card:         #162820;
+  --bg-surface:      #1c332a;
+  --bg-elevated:     #214035;
+
+  --border:          #2a4a3e;
+  --border-strong:   #3a6a56;
+
+  --text-primary:    #e8f0ed;
+  --text-secondary:  #b0c8be;
+  --text-muted:      #6a9080;
+
+  --accent-primary:  #A1CEAD;   /* Nucor Light Green */
+  --accent-strong:   #006325;   /* Nucor Medium Green */
+  --accent-subtle:   rgba(161, 206, 173, 0.12);
+
+  --shadow:          rgba(0,0,0,0.5);
+
+  --font-display:    'Inter', system-ui, sans-serif;
+  --font-body:       'Inter', system-ui, sans-serif;
+}
+
+/* ── Light Nucor ── */
+[data-theme="light-nucor"] {
+  --bg-primary:      #F5F4F0;
+  --bg-card:         #ffffff;
+  --bg-surface:      #D9E8E2;
+  --bg-elevated:     #ffffff;
+
+  --border:          #C5D9D0;
+  --border-strong:   #A1CEAD;
+
+  --text-primary:    #213B34;
+  --text-secondary:  #3d6657;
+  --text-muted:      #7aaa92;
+
+  --accent-primary:  #006325;
+  --accent-strong:   #213B34;
+  --accent-subtle:   rgba(0, 99, 37, 0.08);
+
+  --shadow:          rgba(33,59,52,0.15);
+
+  --font-display:    'Inter', system-ui, sans-serif;
+  --font-body:       'Inter', system-ui, sans-serif;
+}
+
+/* ── Midnight ── */
+[data-theme="midnight"] {
+  --bg-primary:      #0d1117;
+  --bg-card:         #161b22;
+  --bg-surface:      #21262d;
+  --bg-elevated:     #2d333b;
+
+  --border:          #30363d;
+  --border-strong:   #484f58;
+
+  --text-primary:    #e6edf3;
+  --text-secondary:  #8b949e;
+  --text-muted:      #484f58;
+
+  --accent-primary:  #7CC5EB;   /* Nucor Blue repurposed for contrast */
+  --accent-strong:   #388bfd;
+  --accent-subtle:   rgba(124, 197, 235, 0.1);
+
+  --shadow:          rgba(0,0,0,0.6);
+
+  --font-display:    'Inter', system-ui, sans-serif;
+  --font-body:       'Inter', system-ui, sans-serif;
+}

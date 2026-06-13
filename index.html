@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Hub</title>
+  <link rel="stylesheet" href="shared/themes.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+    }
+
+    .logo span { color: var(--text-primary); }
+
+    .theme-switcher {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .theme-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .theme-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .theme-btn:hover { transform: scale(1.15); }
+    .theme-btn.active { border-color: var(--text-primary); }
+    .theme-btn[data-theme="dark-nucor"]  { background: #213B34; }
+    .theme-btn[data-theme="light-nucor"] { background: #D9E8E2; border: 2px solid #A1CEAD; }
+    .theme-btn[data-theme="midnight"]    { background: #0d1117; border: 2px solid #30363d; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 24px;
+      gap: 48px;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .hero-text {
+      text-align: center;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .hero-text h1 em {
+      font-style: normal;
+      color: var(--accent-primary);
+    }
+
+    .hero-text p {
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+      width: 100%;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 32px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+
+    .game-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+
+    .game-card:hover::before { transform: scaleX(1); }
+
+    .card-icon {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-subtle);
+      color: var(--accent-primary);
+      width: fit-content;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .card-cta {
+      margin-top: auto;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-cta::after { content: '→'; }
+
+    .coming-soon {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .coming-soon .card-tag {
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    footer {
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Game<span>Hub</span></div>
+  <div class="theme-switcher">
+    <span class="theme-label">Theme</span>
+    <button class="theme-btn active" data-theme="dark-nucor"  title="Dark Nucor"></button>
+    <button class="theme-btn"        data-theme="light-nucor" title="Light Nucor"></button>
+    <button class="theme-btn"        data-theme="midnight"    title="Midnight"></button>
+  </div>
+</header>
+
+<main>
+  <div class="hero-text">
+    <h1>Pick a <em>Game</em></h1>
+    <p>Two puzzle classics, built for the browser. No installs, no ads.</p>
+  </div>
+
+  <div class="game-grid">
+
+    <a href="rubiks-cube/index.html" class="game-card">
+      <div class="card-icon">🧊</div>
+      <span class="card-tag">3D Puzzle</span>
+      <div class="card-title">Rubik's Cube</div>
+      <p class="card-desc">Full 3×3×3 interactive cube. Rotate faces, scramble, track your moves, and race the clock to solve it.</p>
+      <span class="card-cta">Play now</span>
+    </a>
+
+    <a href="hashiwokakero/index.html" class="game-card">
+      <div class="card-icon">🌉</div>
+      <span class="card-tag">Logic Puzzle</span>
+      <div class="card-title">Hashi Bridges</div>
+      <p class="card-desc">Connect the islands with bridges. Each island shows exactly how many bridges must touch it. Pure logic, no guessing.</p>
+      <span class="card-cta">Play now</span>
+    </a>
+
+  </div>
+</main>
+
+<footer>Built for local play · No internet required</footer>
+
+<script src="shared/themes.js"></script>
+</body>
+</html>
